@@ -1,0 +1,133 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4 mb-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a routerLink="/cart" class="text-decoration-none text-muted">Giỏ hàng</a>
+      </li>
+      <li class="breadcrumb-item active fw-bold text-danger">Thanh toán</li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 p-4 rounded-4 mb-4">
+        <h5 class="fw-bold mb-3">
+          <i class="fa fa-truck me-2 text-danger"></i>THÔNG TIN GIAO HÀNG
+        </h5>
+
+        <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Địa chỉ giao hàng</label>
+            <select
+              class="form-select bg-light border-0 py-2 px-3 rounded-3"
+              (change)="onAddressChange($event.target.value)"
+              [value]="selectedAddressId()"
+            >
+              <option value="" disabled>-- Chọn địa chỉ giao hàng --</option>
+              @for (addr of addresses(); track addr.id) {
+              <option [value]="addr.id">
+                {{ addr.streetDetail }}, {{ addr.village }}, {{ addr.ward }}, {{ addr.province }} {{
+                addr.isDefault ? '(Mặc định)' : '' }}
+              </option>
+              }
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Ghi chú đơn hàng (nếu có)</label>
+            <input
+              type="text"
+              class="form-control bg-light border-0 py-2 px-3 rounded-3"
+              placeholder="Ví dụ: Giao giờ hành chính..."
+              formControlName="note"
+            />
+          </div>
+
+          <div class="card shadow-sm border-0 p-4 rounded-4">
+            <h5 class="fw-bold mb-3">
+              <i class="fa fa-credit-card me-2 text-danger"></i>PHƯƠNG THỨC THANH TOÁN
+            </h5>
+            <div class="d-flex flex-column gap-3">
+              <div
+                class="payment-method-item border rounded-3 p-3 d-flex align-items-center cursor-pointer"
+                [class.border-danger]
+                Barbarian="checkoutForm.value.paymentMethod == 0"
+                (click)="checkoutForm.get('paymentMethod')?.setValue(0)"
+              >
+                <input
+                  type="radio"
+                  class="form-check-input me-3"
+                  [value]="0"
+                  formControlName="paymentMethod"
+                />
+                <i class="fas fa-money-bill-wave fa-2x text-success me-3"></i>
+                <div>
+                  <h6 class="mb-0 fw-bold">Thanh toán khi nhận hàng (COD)</h6>
+                  <small class="text-muted">Thanh toán bằng tiền mặt khi nhận hàng</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            [disabled]="checkoutForm.invalid || cart().items?.length === 0"
+            class="btn btn-danger w-100 py-2 fw-bold rounded-pill shadow-sm"
+          >
+            ĐẶT HÀNG
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        <div class="card-header bg-white border-0 py-3">
+          <h5 class="fw-bold mb-0">ĐƠN HÀNG ({{ getFilteredCartItems()?.length }} sản phẩm)</h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="product-list px-4" style="max-height: 400px; overflow-y: auto">
+            @for (item of getFilteredCartItems(); track item.productId) {
+            <div class="d-flex align-items-center py-3 border-bottom">
+              <img
+                [src]="item.imageUrl || 'assets/images/no-image.png'"
+                class="rounded-3 border"
+                style="width: 60px; height: 60px; object-fit: cover"
+              />
+              <div class="ms-3 flex-grow-1">
+                <h6 class="mb-0 small fw-bold text-truncate" style="max-width: 200px">
+                  {{ item.productName }}
+                </h6>
+                <small class="text-muted">SL: {{ item.quantity }}</small>
+              </div>
+              <div class="text-end">
+                <span class="fw-bold small">{{ item.totalPrice | number }} đ</span>
+              </div>
+            </div>
+            }
+          </div>
+
+          <div class="p-4 bg-light">
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Tạm tính</span>
+              <span class="fw-bold">{{ getFilteredTotal() | number }} đ</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span class="text-muted">Phí vận chuyển</span>
+              <span class="text-success fw-bold">Miễn phí</span>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold fs-5">TỔNG CỘNG</span>
+              <span class="fw-bold fs-4 text-danger">{{ getFilteredTotal() | number }} đ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

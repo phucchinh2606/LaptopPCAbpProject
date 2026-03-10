@@ -1,0 +1,26 @@
+{
+  "Culture": "vi-VN",
+  "Texts": {
+    "AppName": "LaptopPC",
+    "Menu:Home": "Trang chủ",
+    "LongWelcomeMessage": "Welcome to the application. This is a startup project based on the ABP framework. For more information visit",
+    "Welcome": "Xin chào",
+    "Menu:Categories": "Quản lý danh mục",
+    "Menu:Products": "Quản lý sản phẩm",
+    "Menu:Orders": "Quản lý đơn hàng",
+    "Permission:Categories": "Quản lý danh mục",
+    "Permission:Categories.Create": "Thêm danh mục",
+    "Permission:Categories.Edit": "Sửa danh mục",
+    "Permission:Categories.Delete": "Xoá danh mục",
+    "Permission:Products": "Quản lý sản phẩm",
+    "Permission:Products.Create": "Thêm sản phẩm",
+    "Permission:Products.Edit": "Sửa sản phẩm",
+    "Permission:Products.Delete": "Xoá sản phẩm",
+    "Permission:Orders": "Quản lý đơn hàng",
+    "Permission:Orders.UpdateStatus": "Cập nhật trạng thái đơn hàng",
+    "LaptopPC:ReviewBeforePurchaseNotAllowed": "Bạn chỉ có thể đánh giá sản phẩm sau khi đơn hàng đã được giao thành công.",
+    "LaptopPC:AlreadyReviewed": "Bạn đã gửi đánh giá cho sản phẩm này rồi.",
+    "LaptopPC:InvalidRating": "Số sao đánh giá phải từ 1 đến 5."
+  }
+}
+

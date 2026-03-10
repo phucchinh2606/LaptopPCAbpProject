@@ -1,0 +1,34 @@
+<div class="container-fluid p-4">
+  <h3 class="fw-bold mb-4 text-primary">QUẢN LÝ ĐƠN HÀNG</h3>
+
+  <div class="d-flex gap-3 align-items-center mb-4">
+    <div class="input-group" style="width: 300px">
+      <span class="input-group-text bg-white border-end-0">
+        <i class="fa fa-search text-muted"></i>
+      </span>
+      <input
+        type="text"
+        class="form-control border-start-0 ps-0"
+        placeholder="Tìm mã đơn hoặc tên..."
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    <button class="btn btn-outline-secondary" (click)="loadOrders()">
+      <i class="fa fa-refresh"></i>
+    </button>
+  </div>
+
+  <div class="row g-4">
+    @for (order of filteredOrders(); track order.id) {
+    <div class="col-12">
+      <app-order-card [order]="order" (statusChange)="handleStatusChange($event)"> </app-order-card>
+    </div>
+    } @empty {
+    <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+      <i class="fa fa-search-minus fs-1 text-muted mb-3"></i>
+      <p class="text-muted">Không tìm thấy đơn hàng nào phù hợp.</p>
+    </div>
+    }
+  </div>
+</div>

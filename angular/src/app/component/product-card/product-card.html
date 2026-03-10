@@ -1,0 +1,41 @@
+<div class="card h-100 shadow-sm border-0 product-card">
+  <div [routerLink]="['/products', product().id]" style="cursor: pointer">
+    <div class="position-relative">
+      <img
+        [src]="product().imageUrl || 'assets/images/no-image.png'"
+        class="card-img-top p-3"
+        alt="{{ product().name }}"
+        style="height: 200px; object-fit: contain"
+      />
+    </div>
+    <div class="card-body pb-0">
+      <h5 class="card-title fs-6 fw-bold text-dark text-truncate">{{ product().name }}</h5>
+      <p class="card-text text-danger fw-bold fs-5">{{ product().price | number }} VNĐ</p>
+    </div>
+  </div>
+
+  <div class="card-body pt-2">
+    <div class="row g-2">
+      <div class="col-6">
+        <button
+          class="btn btn-outline-danger btn-sm w-100 rounded-pill fw-bold d-flex align-items-center justify-content-center"
+          (click)="onAddToCart($event)"
+          style="height: 38px"
+          title="Thêm vào giỏ hàng"
+        >
+          <i class="fa fa-cart-plus fs-5"></i>
+        </button>
+      </div>
+
+      <div class="col-6">
+        <button
+          class="btn btn-danger btn-sm w-100 rounded-pill fw-bold d-flex align-items-center justify-content-center"
+          (click)="onBuyNow($event)"
+          style="height: 38px; font-size: 0.75rem"
+        >
+          MUA NGAY
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

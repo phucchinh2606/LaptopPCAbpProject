@@ -1,0 +1,12 @@
+<ngb-carousel
+  [interval]="3000"
+  [pauseOnHover]="false"
+  [showNavigationIndicators]="true"
+  [wrap]="true"
+>
+  @for (item of banners; track $index) {
+  <ng-template ngbSlide>
+    <div class="hero-wrapper" [style.background-image]="'url(' + item.image + ')'"></div>
+  </ng-template>
+  }
+</ngb-carousel>

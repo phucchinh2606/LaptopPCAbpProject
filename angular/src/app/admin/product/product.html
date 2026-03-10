@@ -1,0 +1,280 @@
+<abp-page [title]="'::Menu:Products' | abpLocalization">
+  <div class="d-flex justify-content-end align-items-center mb-3">
+    <button class="btn btn-primary shadow-sm" (click)="create()">
+      <i class="fa fa-plus me-1"></i> {{ '::Create' | abpLocalization }}
+    </button>
+  </div>
+
+  <div class="card shadow-sm mb-4 border-0">
+    <div class="card-body p-4">
+      <div class="row g-3 mb-3">
+        <div class="col-md-7">
+          <label class="form-label fw-bold small">Tìm kiếm theo tên</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0">
+              <i class="fa fa-search text-secondary"></i>
+            </span>
+            <input
+              type="text"
+              class="form-control border-start-0 ps-0"
+              [ngModel]="filter"
+              (ngModelChange)="onSearchInputChange($event)"
+              (keyup.enter)="list.get()"
+              placeholder="Nhập tên sản phẩm để tìm nhanh..."
+            />
+          </div>
+        </div>
+
+        <div class="col-md-5">
+          <label class="form-label fw-bold small">Danh mục</label>
+          <select class="form-select" [(ngModel)]="selectedCategoryId" (change)="list.get()">
+            <option [ngValue]="null">-- Tất cả danh mục --</option>
+            @for (cat of categories(); track cat.id) {
+            <option [ngValue]="cat.id">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-3 align-items-end">
+        <div class="col-md-7">
+          <label class="form-label fw-bold small">Khoảng giá niêm yết (VNĐ)</label>
+          <div class="d-flex align-items-center gap-3">
+            <div class="input-group flex-grow-1">
+              <span class="input-group-text bg-white small">Từ</span>
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="minPrice"
+                placeholder="0"
+                (change)="list.get()"
+              />
+            </div>
+            <i class="fa fa-long-arrow-right text-muted"></i>
+            <div class="input-group flex-grow-1">
+              <span class="input-group-text bg-white small">Đến</span>
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="maxPrice"
+                placeholder="999.999.999"
+                (change)="list.get()"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-5 d-flex justify-content-end gap-2">
+          <button class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+            <i class="fa fa-sync me-1"></i> Làm mới bộ lọc
+          </button>
+          <button class="btn btn-primary px-4" (click)="list.get()">Áp dụng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>{{ '::Name' | abpLocalization }}</th>
+            <th>{{ '::Price' | abpLocalization }}</th>
+            <th>{{ '::Stock' | abpLocalization }}</th>
+            <th>{{ '::Category' | abpLocalization }}</th>
+            <th>{{ '::Image' | abpLocalization }}</th>
+            <th>{{ '::Actions' | abpLocalization }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of products().items; track item.id) {
+          <tr>
+            <td>
+              <a
+                [routerLink]="['/products', item.id]"
+                class="fw-bold text-decoration-none text-primary"
+              >
+                {{ item.name }}
+              </a>
+            </td>
+            <td>{{ item.price | number }} VNĐ</td>
+            <td>{{ item.stock }}</td>
+            <td>
+              <span class="badge bg-secondary"> {{ getCategoryName(item.categoryId) }} </span>
+            </td>
+            <td>
+              <img
+                *ngIf="item.imageUrl"
+                [src]="item.imageUrl"
+                width="100"
+                class="rounded shadow-sm"
+              />
+            </td>
+            <td>
+              <button class="btn btn-sm btn-info me-1" (click)="edit(item.id)">
+                <i class="fa fa-edit"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="delete(item.id)">
+                <i class="fa fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <abp-modal [(visible)]="isModalOpen">
+    <ng-template #abpHeader>
+      <h3>{{ (selectedId ? '::Edit' : '::Create') | abpLocalization }}</h3>
+    </ng-template>
+
+    <ng-template #abpBody>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <div class="mb-3">
+          <label class="form-label text-primary fw-bold">Danh mục</label>
+          <select class="form-select" formControlName="categoryId">
+            <option [ngValue]="null">-- Chọn danh mục --</option>
+            @for (cat of categories(); track cat.id) {
+            <option [value]="cat.id">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-primary fw-bold">Tên sản phẩm</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="name"
+            placeholder="Ví dụ: Laptop Dell XPS 13"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-primary fw-bold">Link hình ảnh (URL)</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="imageUrl"
+            placeholder="https://..."
+          />
+          <div class="mt-3 p-2 border rounded bg-light text-center" style="min-height: 150px">
+            <p class="small text-muted mb-2">Xem trước hình ảnh:</p>
+            @if (form.get('imageUrl')?.value) {
+            <img
+              [src]="form.get('imageUrl')?.value"
+              class="img-thumbnail shadow-sm"
+              style="max-height: 200px; object-fit: contain"
+              (error)="updatePlaceholder($event)"
+            />
+            } @else {
+            <div
+              class="d-flex flex-column align-items-center justify-content-center"
+              style="height: 150px"
+            >
+              <i class="fa fa-image fa-3x text-secondary mb-2"></i>
+              <span class="text-muted small">Chưa có URL hình ảnh</span>
+            </div>
+            }
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label text-primary fw-bold">Giá (VNĐ)</label>
+            <input type="number" class="form-control" formControlName="price" />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label text-primary fw-bold">Số lượng tồn</label>
+            <input type="number" class="form-control" formControlName="stock" />
+          </div>
+        </div>
+
+        <div class="p-3 bg-light rounded mb-3">
+          <h6 class="fw-bold border-bottom pb-2 mb-3">
+            <i class="fa fa-microchip me-2"></i>Cấu hình chi tiết
+          </h6>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label small">Bộ vi xử lý (CPU)</label>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="cpu"
+                placeholder="Ví dụ: Core i5-13500H"
+              />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label small">Bộ nhớ (RAM)</label>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="ram"
+                placeholder="Ví dụ: 16GB DDR5"
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label small">Ổ cứng (SSD)</label>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="ssd"
+                placeholder="Ví dụ: 512GB NVMe"
+              />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label small">Card đồ họa (VGA)</label>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="vga"
+                placeholder="Ví dụ: RTX 4060"
+              />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-8 mb-3">
+              <label class="form-label small">Màn hình</label>
+              <input
+                type="text"
+                class="form-control form-control-sm"
+                formControlName="display"
+                placeholder="Ví dụ: 15.6 inch FHD 144Hz"
+              />
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label small">Trọng lượng (kg)</label>
+              <input
+                type="number"
+                class="form-control form-control-sm"
+                formControlName="weight"
+                step="0.1"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-primary fw-bold">Mô tả sản phẩm</label>
+          <textarea class="form-control" formControlName="description" rows="3"></textarea>
+        </div>
+      </form>
+    </ng-template>
+
+    <ng-template #abpFooter>
+      <button type="button" class="btn btn-secondary" abpClose>
+        {{ '::Cancel' | abpLocalization }}
+      </button>
+      <button type="button" class="btn btn-primary" (click)="save()" [disabled]="form.invalid">
+        <i class="fa fa-check me-1"></i> {{ '::Save' | abpLocalization }}
+      </button>
+    </ng-template>
+  </abp-modal>
+</abp-page>

@@ -1,0 +1,24 @@
+.btn-view-more {
+  color: #dc3545; // Màu đỏ tông xoẹt tông với Navbar
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 5px 15px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+
+  &:hover {
+    background-color: #fff1f2;
+    border-color: #dc3545;
+    color: #b02a37;
+    padding-right: 20px; // Hiệu ứng đẩy nhẹ sang phải
+  }
+
+  i {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover i {
+    transform: translateX(5px);
+  }
+}

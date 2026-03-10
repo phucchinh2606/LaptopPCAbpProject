@@ -1,0 +1,91 @@
+<div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden order-card">
+  <div class="card-header bg-white border-bottom-0 pt-3 px-3 d-flex justify-content-between">
+    <div>
+      <span class="badge bg-primary-subtle text-primary mb-1"
+        >#{{ order().id?.substring(0,8)?.toUpperCase() }}</span
+      >
+      <div class="text-muted small">
+        <i class="fa fa-clock-o me-1"></i>{{ order().creationTime | date:'dd/MM/yyyy HH:mm' }}
+      </div>
+    </div>
+    <span class="badge rounded-pill px-3 py-3" [ngClass]="getStatusClass(order().status!)">
+      {{ getStatusText(order().status!) }}
+    </span>
+  </div>
+
+  <div class="card-body px-3 py-2">
+    <div class="row">
+      <div class="col-md-7 border-end-md">
+        <h6 class="text-uppercase small fw-bold text-muted mb-3">Thông tin sản phẩm</h6>
+        <div class="product-list custom-scrollbar" style="max-height: 180px; overflow-y: auto">
+          @for (item of order().items; track item.productId) {
+          <div class="d-flex align-items-center mb-2">
+            <img
+              [src]="item.productImageUrl || 'assets/images/no-image.png'"
+              class="rounded border me-2"
+              style="width: 150px; height: 150px; object-fit: cover"
+            />
+            <div class="flex-grow-1">
+              <div class="fw-bold text-dark small text-truncate" style="max-width: 200px">
+                {{ item.productName }}
+              </div>
+              <div class="text-muted small">Số lượng: {{ item.quantity }}</div>
+              <div class="text-danger fw-bold small">Giá: {{ item.totalPrice | number }} đ</div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="col-md-5 ps-md-4 mt-3 mt-md-0">
+        <h6 class="text-uppercase small fw-bold text-muted mb-3">Thông tin giao hàng</h6>
+        <div class="fw-bold text-dark mb-2">Tên người nhận: {{ order().receiverName }}</div>
+        <div class="small text-muted mb-2">
+          <i class="fa fa-phone me-1"></i>{{ order().phoneNumber }}
+        </div>
+        <div class="small text-muted text-truncate-2 mb-3" [title]="order().shippingAddress">
+          <i class="fa fa-map-marker me-1"></i>{{ order().shippingAddress }}
+        </div>
+
+        <div class="p-2 bg-danger-subtle rounded-3 text-end">
+          <span class="small text-muted">Tổng: </span>
+          <span class="fs-5 fw-bold text-danger">{{ order().totalAmount | number }}đ</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-footer bg-white border-top-0 pb-3 px-3 text-end">
+    <div class="d-flex gap-2 justify-content-end">
+      @if (order().status === orderStatus.Placed) {
+      <button
+        class="btn btn-success btn-sm rounded-pill px-3"
+        (click)="onUpdateStatus(orderStatus.Confirmed)"
+      >
+        Xác nhận
+      </button>
+      } @if (order().status === orderStatus.Confirmed) {
+      <button
+        class="btn btn-primary btn-sm rounded-pill px-3"
+        (click)="onUpdateStatus(orderStatus.Shipped)"
+      >
+        Giao hàng
+      </button>
+      } @if (order().status === orderStatus.Shipped) {
+      <button
+        class="btn btn-dark btn-sm rounded-pill px-3"
+        (click)="onUpdateStatus(orderStatus.Completed)"
+      >
+        Hoàn thành
+      </button>
+      }
+      <button
+        class="btn btn-outline-danger btn-sm rounded-pill px-3"
+        *ngIf="order().status !== orderStatus.Cancelled && order().status !== orderStatus.Completed"
+        (click)="onUpdateStatus(orderStatus.Cancelled)"
+      >
+        Hủy
+      </button>
+    </div>
+  </div>
+</div>

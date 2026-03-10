@@ -1,0 +1,61 @@
+/* Hiệu ứng Hover cho Dropdown */
+.custom-hover-dropdown {
+  &:hover {
+    > .dropdown-menu {
+      display: block;
+      margin-top: 0; // Tránh khoảng hở gây mất hover
+      animation: fadeIn 0.3s ease;
+    }
+  }
+
+  .dropdown-toggle::after {
+    vertical-align: middle;
+  }
+}
+
+/* Hiệu ứng mượt cho menu */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Style cho các link trên navbar */
+.nav-link {
+  transition: color 0.2s;
+  &:hover {
+    color: #ffc107 !important; /* Màu vàng khi hover */
+  }
+}
+
+.dropdown-item {
+  &:hover {
+    background-color: #f8f9fa;
+    color: #dc3545; /* Màu đỏ trùng tông bg-danger */
+    padding-left: 1.5rem;
+    transition: all 0.2s;
+  }
+}
+.fa-shopping-cart {
+  vertical-align: middle;
+}
+
+.badge {
+  /* Đảm bảo badge không quá to và nằm đúng góc icon */
+  padding: 0.35em 0.5em;
+  min-width: 1.5em;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.navbar.sticky-top {
+  top: 0;
+  z-index: 1020; /* Đảm bảo nằm trên các hình ảnh hoặc card sản phẩm */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+
+  /* Thêm hiệu ứng mượt khi cuộn (tùy chọn) */
+  transition: all 0.3s ease-in-out;
+}

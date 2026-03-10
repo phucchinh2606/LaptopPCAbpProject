@@ -1,0 +1,68 @@
+/* You can add global styles to this file, and also import other style files */
+
+
+:root {
+  /* Lightened global color palette */
+  --bs-body-bg: #f7fbff;
+  --bs-body-color: #1f2937;
+  --bs-primary: #4f9cff; /* lighter primary blue */
+  --bs-primary-contrast: #ffffff;
+  --bs-secondary: #6c757d;
+  --bs-success: #36b37e;
+  --bs-info: #5bc0de;
+  --bs-warning: #f6c343;
+  --bs-danger: #ff6b6b;
+  --lpx-card-bg: #ffffff;
+  --lpx-page-bg: #f6f9fc;
+
+  --lpx-theme-light-bg: url('assets/images/login/login-bg-img-light.svg');
+  --lpx-theme-dim-bg: url('assets/images/login/login-bg-img-dim.svg');
+  --lpx-theme-dark-bg: url('assets/images/login/login-bg-img-dark.svg');
+
+  --lpx-logo-icon: url('assets/images/logo/icon-lite.svg');
+  --lpx-logo-url: var(--lpx-logo-icon);
+  --lpx-logo: var(--lpx-logo-icon);
+
+  .abp-logo {
+    background-repeat: no-repeat;
+  }
+
+  .abp-support {
+    width: 178px;
+    height: 30px;
+    background-image: url('assets/images/getting-started/abp-support.svg');
+  }
+
+  .abp-community {
+    width: 215px;
+    height: 30px;
+    background-image: url('assets/images/getting-started/abp-community.svg');
+  }
+
+  .abp-blog {
+    width: 142px;
+    height: 30px;
+    background-image: url('assets/images/getting-started/abp-blog.svg');
+  }
+
+  .logo-x {
+    width: 20px;
+    height: 20px;
+    background-image: url('assets/images/getting-started/x.svg');
+  }
+}
+
+/* Apply the new light palette */
+body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.card,
+.lpx-card {
+  background-color: var(--lpx-card-bg);
+}
+
+.lpx-page {
+  background-color: var(--lpx-page-bg);
+}

@@ -1,0 +1,23 @@
+<Solution>
+    <Configurations>
+        <Platform Name="Any CPU" />
+    </Configurations>
+    <Folder Name="/src/">
+        <Project Path="src/LaptopPC.Domain/LaptopPC.Domain.csproj" />
+        <Project Path="src/LaptopPC.Application/LaptopPC.Application.csproj" />
+        <Project Path="src/LaptopPC.EntityFrameworkCore/LaptopPC.EntityFrameworkCore.csproj" />
+        <Project Path="src/LaptopPC.Domain.Shared/LaptopPC.Domain.Shared.csproj" />
+        <Project Path="src/LaptopPC.Application.Contracts/LaptopPC.Application.Contracts.csproj" />
+        <Project Path="src/LaptopPC.HttpApi/LaptopPC.HttpApi.csproj" />
+        <Project Path="src/LaptopPC.HttpApi.Client/LaptopPC.HttpApi.Client.csproj" />
+        <Project Path="src/LaptopPC.DbMigrator/LaptopPC.DbMigrator.csproj" />
+        <Project Path="src/LaptopPC.HttpApi.Host/LaptopPC.HttpApi.Host.csproj" />
+    </Folder>
+    <Folder Name="/test/">
+        <Project Path="test/LaptopPC.Application.Tests/LaptopPC.Application.Tests.csproj" />
+        <Project Path="test/LaptopPC.EntityFrameworkCore.Tests/LaptopPC.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="test/LaptopPC.TestBase/LaptopPC.TestBase.csproj" />
+        <Project Path="test/LaptopPC.Domain.Tests/LaptopPC.Domain.Tests.csproj" />
+        <Project Path="test/LaptopPC.HttpApi.Client.ConsoleTestApp/LaptopPC.HttpApi.Client.ConsoleTestApp.csproj" />
+    </Folder>
+</Solution>

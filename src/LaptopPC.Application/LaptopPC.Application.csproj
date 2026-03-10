@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>LaptopPC</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LaptopPC.Domain\LaptopPC.Domain.csproj" />
+    <ProjectReference Include="..\LaptopPC.Application.Contracts\LaptopPC.Application.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.9" />
+    <PackageReference Include="Volo.Abp.PermissionManagement.Application" Version="10.0.2" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.Application" Version="10.0.2" />
+    <PackageReference Include="Volo.Abp.SettingManagement.Application" Version="10.0.2" />
+    <PackageReference Include="Volo.Abp.Account.Application" Version="10.0.2" />
+    <PackageReference Include="Volo.Abp.Identity.Application" Version="10.0.2" />
+    <PackageReference Include="Volo.Abp.TenantManagement.Application" Version="10.0.2" />
+  </ItemGroup>
+
+</Project>

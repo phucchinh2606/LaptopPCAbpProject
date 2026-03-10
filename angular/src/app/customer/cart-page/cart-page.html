@@ -1,0 +1,169 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4 mb-5">
+  <h2 class="fw-bold mb-4"><i class="fa fa-shopping-cart me-2 text-danger"></i>GIỎ HÀNG CỦA BẠN</h2>
+
+  @if (cart() && cart()?.items.length > 0) {
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
+        <div class="table-responsive">
+          <table class="table table-borderless align-middle mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th class="text-center align-middle" style="width: 50px">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    [checked]="isSelectAllChecked()"
+                    (change)="toggleSelectAll()"
+                  />
+                </th>
+                <th
+                  class="align-middle text-center fs-6 fw-bold"
+                  style="width: 40%; min-width: 250px"
+                >
+                  Sản phẩm
+                </th>
+                <th class="text-center align-middle fs-6 fw-bold" style="width: 120px">Giá</th>
+                <th class="text-center align-middle fs-6 fw-bold" style="width: 150px">Số lượng</th>
+                <th class="text-center align-middle fs-6 fw-bold" style="width: 130px">
+                  Tổng cộng
+                </th>
+                <th class="text-center align-middle fs-6 fw-bold" style="width: 50px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of cart().items; track item.productId) {
+              <tr class="border-bottom border-light">
+                <td class="text-center align-middle">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    [checked]="isSelected(item.productId)"
+                    (change)="toggleSelectItem(item.productId)"
+                  />
+                </td>
+                <td class="py-3">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="flex-shrink-0">
+                      <img
+                        [src]="item.imageUrl || 'assets/images/no-image.png'"
+                        alt="{{ item.productName }}"
+                        class="rounded-3 border"
+                        style="width: 70px; height: 70px; object-fit: cover"
+                      />
+                    </div>
+                    <div class="flex-grow-1 min-w-0">
+                      <h6 class="mb-0 fw-semibold text-dark text-truncate">
+                        {{ item.productName }}
+                      </h6>
+                    </div>
+                  </div>
+                </td>
+                <td class="text-center align-middle fw-medium text-secondary">
+                  {{ item.price | number }}đ
+                </td>
+                <td class="text-center align-middle">
+                  <div class="d-flex align-items-center justify-content-center gap-1">
+                    <button
+                      class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                      style="width: 32px; height: 32px"
+                      (click)="updateQuantity(item.productId, item.quantity - 1)"
+                      [disabled]="item.quantity <= 1"
+                    >
+                      <i class="fa fa-minus fa-xs"></i>
+                    </button>
+
+                    <input
+                      type="number"
+                      class="form-control form-control-sm text-center"
+                      style="width: 60px"
+                      [value]="item.quantity"
+                      #qtyInput
+                      (change)="onManualQuantityChange(item.productId, qtyInput.value)"
+                      (keyup.enter)="onManualQuantityChange(item.productId, qtyInput.value)"
+                    />
+
+                    <button
+                      class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                      style="width: 32px; height: 32px"
+                      (click)="updateQuantity(item.productId, item.quantity + 1)"
+                      [disabled]="item.quantity >= (item.stock || 999)"
+                    >
+                      <i class="fa fa-plus fa-xs"></i>
+                    </button>
+                  </div>
+                </td>
+                <td class="text-center align-middle fw-bold text-danger">
+                  {{ item.totalPrice | number }}đ
+                </td>
+                <td class="text-center align-middle">
+                  <button
+                    class="btn btn-outline-danger btn-sm rounded-circle d-flex align-items-center justify-content-center"
+                    style="width: 32px; height: 32px"
+                    (click)="removeItem(item.productId)"
+                    title="Xóa sản phẩm"
+                  >
+                    <i class="fa fa-trash fa-xs"></i>
+                  </button>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer bg-white border-0 p-3">
+          <button class="btn btn-outline-danger btn-sm" (click)="clearCart()">
+            <i class="fa fa-trash me-1"></i> Xóa sạch giỏ hàng
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 p-4">
+        <h5 class="fw-bold fs-4 mb-4">Tóm tắt đơn hàng</h5>
+        <div class="d-flex justify-content-between mb-3 text-black">
+          <span>Tạm tính:</span>
+          <span>{{ getSelectedTotal() | number }} đ</span>
+        </div>
+        <div class="d-flex justify-content-between mb-3 text-black">
+          <span>Vận chuyển:</span>
+          <span class="text-success">Miễn phí</span>
+        </div>
+        <hr />
+        <div class="d-flex justify-content-between mb-4">
+          <span class="fw-bold fs-5">Tổng tiền:</span>
+          <span class="fw-bold fs-5 text-danger">{{ getSelectedTotal() | number }} đ</span>
+        </div>
+        <button
+          routerLink="/checkout"
+          [queryParams]="{ selectedIds: getSelectedProductIds().join(',') }"
+          class="btn btn-danger w-100 py-2 rounded-pill fw-bold shadow-lg mb-3"
+          [disabled]="selectedProductIds().size === 0"
+        >
+          THANH TOÁN NGAY <i class="fa fa-arrow-right ms-2"></i>
+        </button>
+        <a routerLink="/products" class="btn btn-link w-100 text-decoration-none text-muted small">
+          Tiếp tục mua sắm
+        </a>
+      </div>
+    </div>
+  </div>
+  } @else {
+  <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/11329/11329060.png"
+      style="width: 150px; opacity: 0.5"
+    />
+    <h4 class="mt-4 fw-bold">Giỏ hàng của bạn đang trống</h4>
+    <p class="text-muted mb-4">Hãy chọn cho mình những chiếc laptop ưng ý nhất nhé!</p>
+    <a routerLink="/products" class="btn btn-primary px-5 py-2 rounded-pill fw-bold"
+      >ĐI MUA SẮM NGAY</a
+    >
+  </div>
+  }
+</div>
+
+<app-footer></app-footer>

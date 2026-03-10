@@ -1,0 +1,103 @@
+<abp-page [title]="'::Menu:Categories' | abpLocalization">
+  <div class="d-flex justify-content-end mb-3">
+    <button class="btn btn-primary" (click)="create()">
+      <i class="fa fa-plus me-1"></i> {{ '::Create' | abpLocalization }}
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>{{ '::Name' | abpLocalization }}</th>
+            <th>{{ '::Description' | abpLocalization }}</th>
+            <th>{{ '::Image' | abpLocalization }}</th>
+            <th>{{ '::Actions' | abpLocalization }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of categories().items; track item.id) {
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.description }}</td>
+            <td>
+              @if (item.imageUrl) {
+              <img
+                [src]="item.imageUrl"
+                alt="category image"
+                style="width: 100px; height: 100px; object-fit: cover"
+                class="rounded shadow-sm"
+              />
+              } @else {
+              <span class="text-muted small">No image</span>
+              }
+            </td>
+            <td>
+              <button class="btn btn-sm btn-info me-1" (click)="edit(item.id)">
+                <i class="fa fa-edit"></i>
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="delete(item.id)">
+                <i class="fa fa-trash"></i>
+              </button>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="3" class="text-center text-muted">Không có dữ liệu</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <abp-modal [(visible)]="isModalOpen">
+    <ng-template #abpHeader>
+      <h3>{{ (selectedId ? '::Edit' : '::Create') | abpLocalization }}</h3>
+    </ng-template>
+
+    <ng-template #abpBody>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <div class="mb-3">
+          <label class="form-label">{{ '::Name' | abpLocalization }} *</label>
+          <input type="text" class="form-control" formControlName="name" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">{{ '::Description' | abpLocalization }}</label>
+          <textarea class="form-control" formControlName="description"></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">{{ '::ImageUrl' | abpLocalization }}</label>
+          <input
+            type="text"
+            class="form-control"
+            formControlName="imageUrl"
+            placeholder="https://example.com/image.png"
+          />
+        </div>
+        <div class="mb-3 text-center" *ngIf="currentImageUrl">
+          <label class="form-label d-block text-start">Xem trước ảnh:</label>
+          <div class="preview-container border rounded p-2 bg-light">
+            <img
+              [src]="currentImageUrl"
+              (error)="img.src='assets/images/invalid-image.png'"
+              #img
+              alt="Preview"
+              style="max-height: 200px; max-width: 100%; object-fit: contain"
+            />
+          </div>
+        </div>
+      </form>
+    </ng-template>
+
+    <ng-template #abpFooter>
+      <button type="button" class="btn btn-secondary" abpClose>
+        {{ '::Cancel' | abpLocalization }}
+      </button>
+      <button type="button" class="btn btn-primary" (click)="save()" [disabled]="form.invalid">
+        <i class="fa fa-check me-1"></i> {{ '::Save' | abpLocalization }}
+      </button>
+    </ng-template>
+  </abp-modal>
+</abp-page>

@@ -1,0 +1,29 @@
+.product-img-wrapper {
+  img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    background-color: #f8f9fa;
+  }
+}
+
+.table {
+  thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  tbody tr {
+    transition: all 0.2s ease;
+    &:hover {
+      background-color: rgba(var(--abp-primary-rgb), 0.05);
+    }
+  }
+}
+
+.badge {
+  font-weight: 500;
+  font-size: 0.75rem;
+}

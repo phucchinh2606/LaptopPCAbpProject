@@ -1,0 +1,25 @@
+{
+  "Culture": "en",
+  "Texts": {
+    "AppName": "LaptopPC",
+    "Menu:Home": "Home",
+    "LongWelcomeMessage": "Welcome to the application. This is a startup project based on the ABP framework. For more information visit",
+    "Welcome": "Welcome",
+    "Menu:Categories": "Category Management",
+    "Menu:Products": "Product Management",
+    "Menu:Orders": "Order Management",
+    "Permission:Categories": "Category Management",
+    "Permission:Categories.Create": "Create Category",
+    "Permission:Categories.Edit": "Edit Category",
+    "Permission:Categories.Delete": "Delete Category",
+    "Permission:Products": "Product Management",
+    "Permission:Products.Create": "Create Product",
+    "Permission:Products.Edit": "Edit Product",
+    "Permission:Products.Delete": "Delete Product",
+    "Permission:Orders": "Order Management",
+    "Permission:Orders.UpdateStatus": "Update Order Status",
+    "LaptopPC:ReviewBeforePurchaseNotAllowed": "You can only review products after the order has been successfully delivered.",
+    "LaptopPC:AlreadyReviewed": "You have already submitted a review for this product.",
+    "LaptopPC:InvalidRating": "Rating must be between 1 and 5 stars."
+  }
+}

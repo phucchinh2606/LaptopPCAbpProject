@@ -1,0 +1,271 @@
+<app-navbar></app-navbar>
+<div class="container mt-5 mb-5">
+  @if (product()) {
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none">Trang chủ</a></li>
+      <li class="breadcrumb-item active">{{ product().name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card border-0 shadow-sm p-3 text-center">
+        <img
+          [src]="product().imageUrl || 'assets/images/no-image.png'"
+          class="img-fluid"
+          style="max-height: 400px; object-fit: contain"
+          [alt]="product().name"
+        />
+      </div>
+    </div>
+
+    <div class="col-md-7">
+      <h1 class="fw-bold text-dark fs-3 mb-2">{{ product().name }}</h1>
+      <div class="mb-3 d-flex align-items-center">
+        @if (product().stock > 0) {
+        <span class="badge bg-success me-2">Còn hàng</span>
+        <span class="text-muted small">(Kho còn: {{ product().stock }} sản phẩm)</span>
+        } @else {
+        <span class="badge bg-danger me-2">Hết hàng</span>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label
+          class="form-label mb-2 small fw-bold text-secondary text-uppercase"
+          style="letter-spacing: 0.5px"
+          >Số lượng mua:</label
+        >
+        <div class="quantity-picker input-group shadow-sm">
+          <button
+            class="btn btn-quantity"
+            type="button"
+            (click)="decrease()"
+            [disabled]="quantity() <= 1"
+          >
+            <i class="fa fa-minus"></i>
+          </button>
+
+          <input
+            type="number"
+            class="form-control border-0 text-center fw-bold"
+            [ngModel]="quantity()"
+            (ngModelChange)="onQuantityChange($event)"
+            min="1"
+            [max]="product().stock"
+          />
+
+          <button
+            class="btn btn-quantity"
+            type="button"
+            (click)="increase()"
+            [disabled]="quantity() >= product().stock"
+          >
+            <i class="fa fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-3">
+        <button
+          class="btn btn-buy-now flex-grow-1 fw-bold text-uppercase shadow-sm"
+          [disabled]="product().stock <= 0"
+          (click)="onBuyNow()"
+        >
+          <i class="fa fa-bolt me-2"></i>Mua ngay
+        </button>
+
+        <button
+          class="btn btn-add-to-cart px-4 shadow-sm"
+          [disabled]="product().stock <= 0"
+          (click)="onAddToCart()"
+          title="Thêm vào giỏ hàng"
+        >
+          <i class="fa fa-cart-plus"></i>
+        </button>
+      </div>
+
+      <h2 class="text-danger fw-bold mb-3 mt-3">{{ product().price | number }} VNĐ</h2>
+
+      <div class="card bg-light text-white border-0 p-3 mb-4">
+        <h5 class="fw-bold mb-3"><i class="fa fa-microchip me-2"></i>Thông số kỹ thuật</h5>
+        <div class="row g-2">
+          <div class="col-6 small border-bottom pb-2">
+            <strong>CPU:</strong> {{ product().cpu || 'Đang cập nhật' }}
+          </div>
+          <div class="col-6 small border-bottom pb-2">
+            <strong>RAM:</strong> {{ product().ram || 'Đang cập nhật' }}
+          </div>
+          <div class="col-6 small border-bottom pb-2">
+            <strong>Ổ cứng:</strong> {{ product().ssd || 'Đang cập nhật' }}
+          </div>
+          <div class="col-6 small border-bottom pb-2">
+            <strong>Màn hình:</strong> {{ product().display || 'Đang cập nhật' }}
+          </div>
+          <div class="col-6 small border-bottom pb-2">
+            <strong>Đồ họa (VGA):</strong> {{ product().vga || 'Đang cập nhật' }}
+          </div>
+          <div class="col-6 small border-bottom pb-2">
+            <strong>Trọng lượng:</strong> {{ product().weight ? product().weight + ' kg' : 'Đang cập
+            nhật' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-3">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-bold border-bottom-0 pt-3">ĐẶC ĐIỂM NỔI BẬT</div>
+        <div class="card-body">
+          <p class="text-muted" style="line-height: 1.8">
+            {{ product().description || 'Đang cập nhật nội dung chi tiết cho sản phẩm này...' }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Đánh giá sản phẩm -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white fw-bold border-bottom d-flex justify-content-between align-items-center py-3">
+          <span><i class="fa fa-star text-warning me-2"></i>Đánh giá sản phẩm ({{ reviews().length }})</span>
+          @if (!isAuthenticated()) {
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="openReviewForm()">
+              Đăng nhập để đánh giá
+            </button>
+          } @else if (alreadyReviewed()) {
+            <span class="badge bg-secondary rounded-pill py-2 px-3">Bạn đã đánh giá sản phẩm này</span>
+          } @else if (canReview() && !showReviewForm()) {
+            <button type="button" class="btn btn-sm btn-danger rounded-pill px-3" (click)="openReviewForm()">
+              <i class="fa fa-pen me-1"></i> Viết đánh giá
+            </button>
+          }
+          @if (isAuthenticated() && !canReview() && !alreadyReviewed() && !canReviewLoading()) {
+            <span class="text-muted small">Mua và nhận hàng thành công để đánh giá</span>
+          }
+        </div>
+        <div class="card-body">
+          @if (showReviewForm()) {
+            <div class="border rounded-3 p-4 mb-4 bg-light">
+              <h6 class="fw-bold mb-3">Viết đánh giá của bạn</h6>
+              <div class="mb-3">
+                <label class="form-label small text-muted">Đánh giá sao <span class="text-danger">*</span></label>
+                <div class="d-flex gap-1">
+                  @for (star of [1,2,3,4,5]; track star) {
+                    <button
+                      type="button"
+                      class="btn btn-link p-1 text-warning"
+                      (click)="setReviewRating(star)"
+                      [class.opacity-100]="star <= reviewRating()"
+                      [class.opacity-25]="star > reviewRating()"
+                    >
+                      <i class="fa fa-star fa-lg"></i>
+                    </button>
+                  }
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small text-muted">Nội dung đánh giá</label>
+                <textarea
+                  class="form-control rounded-2"
+                  rows="3"
+                  placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm..."
+                  [ngModel]="reviewComment()"
+                  (ngModelChange)="reviewComment.set($event)"
+                  maxlength="2000"
+                ></textarea>
+                <small class="text-muted">{{ reviewComment().length }}/2000</small>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary rounded-2" (click)="showReviewForm.set(false)">
+                  Hủy
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-danger rounded-2"
+                  [disabled]="reviewRating() < 1 || reviewSubmitting()"
+                  (click)="submitReview()"
+                >
+                  @if (reviewSubmitting()) {
+                    <span class="spinner-border spinner-border-sm me-1"></span>
+                  }
+                  Gửi đánh giá
+                </button>
+              </div>
+            </div>
+          }
+
+          @if (reviews().length === 0) {
+            <p class="text-muted mb-0">Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá sản phẩm này!</p>
+          } @else {
+            <div class="d-flex flex-column gap-3">
+              @for (r of reviews(); track r.id; let last = $last) {
+                <div class="pb-3" [class.border-bottom]="!last">
+                  @if (editingReviewId() === r.id) {
+                    <div class="border rounded-3 p-3 mb-2 bg-light">
+                      <h6 class="fw-bold mb-2">Chỉnh sửa đánh giá (1 lần duy nhất)</h6>
+                      <div class="mb-2">
+                        <label class="form-label small text-muted">Đánh giá sao</label>
+                        <div class="d-flex gap-1">
+                          @for (star of [1,2,3,4,5]; track star) {
+                            <button type="button" class="btn btn-link p-1 text-warning" (click)="setReviewRating(star)">
+                              <i class="fa fa-star fa-lg" [class.opacity-100]="star <= reviewRating()" [class.opacity-25]="star > reviewRating()"></i>
+                            </button>
+                          }
+                        </div>
+                      </div>
+                      <div class="mb-2">
+                        <textarea class="form-control rounded-2" rows="2" [ngModel]="reviewComment()" (ngModelChange)="reviewComment.set($event)" maxlength="2000"></textarea>
+                      </div>
+                      <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-2" (click)="cancelEditReview()">Hủy</button>
+                        <button type="button" class="btn btn-danger btn-sm rounded-2" [disabled]="reviewRating() < 1 || reviewSubmitting()" (click)="submitEditReview()">
+                          @if (reviewSubmitting()) { <span class="spinner-border spinner-border-sm me-1"></span> }
+                          Lưu thay đổi
+                        </button>
+                      </div>
+                    </div>
+                  } @else {
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                      <div>
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                          <span class="fw-bold">{{ r.userName || 'Người dùng' }}</span>
+                          <span class="text-warning small">
+                            @for (s of [1,2,3,4,5]; track s) {
+                              <i class="fa fa-star" [class.text-warning]="s <= (r.rating ?? 0)" [class.text-muted]="s > (r.rating ?? 0)"></i>
+                            }
+                          </span>
+                          <span class="text-muted small">{{ r.creationTime | date:'dd/MM/yyyy HH:mm' }}</span>
+                        </div>
+                        @if (r.comment) {
+                          <p class="mb-0 text-secondary small">{{ r.comment }}</p>
+                        }
+                      </div>
+                      @if (canEditReview(r)) {
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" (click)="startEditReview(r)">
+                          <i class="fa fa-edit me-1"></i> Chỉnh sửa
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  } @else {
+  <div class="text-center py-5">
+    <div class="spinner-border text-danger" role="status"></div>
+    <p class="mt-2 text-muted">Đang tải thông tin laptop...</p>
+  </div>
+  }
+</div>
+<app-footer></app-footer>
